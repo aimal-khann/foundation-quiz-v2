@@ -7,6 +7,7 @@
   "use strict";
 
   const STORAGE_KEY = "PCAOF_STUDIO_STATE_V4";
+  const THEME_KEY = "PCAOF_THEME";
 
   const DEFAULT_STATE = {
     theme: "light",
@@ -163,18 +164,60 @@
   /* ------------------------------------------------------------------------
      THEME CONTROLLER
      ------------------------------------------------------------------------ */
+  function readSavedTheme() {
+    try {
+      const urlTheme = new URLSearchParams(window.location.search).get("theme");
+      if (urlTheme === "dark" || urlTheme === "light") return urlTheme;
+    } catch {
+      // ignore
+    }
+
+    let wnTheme = "";
+    try {
+      if (window.name && window.name.indexOf("PCAOF_THEME:") === 0) {
+        wnTheme = window.name.split(":")[1];
+      }
+    } catch {
+      // ignore
+    }
+
+    let lsTheme = "";
+    try {
+      lsTheme = localStorage.getItem(THEME_KEY) || state.theme || "";
+    } catch {
+      lsTheme = state.theme || "";
+    }
+
+    if (window.location.protocol === "file:" && (wnTheme === "dark" || wnTheme === "light")) {
+      return wnTheme;
+    }
+    if (lsTheme === "dark" || lsTheme === "light") return lsTheme;
+    if (wnTheme === "dark" || wnTheme === "light") return wnTheme;
+    return "light";
+  }
+
   function applyTheme(theme) {
-    state.theme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
+    const clean = theme === "dark" ? "dark" : "light";
+    state.theme = clean;
+    document.documentElement.setAttribute("data-theme", clean);
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === theme);
+      btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === clean);
     });
+    try {
+      localStorage.setItem(THEME_KEY, clean);
+    } catch {
+      // ignore
+    }
+    try {
+      window.name = "PCAOF_THEME:" + clean;
+    } catch {
+      // ignore
+    }
     saveState();
   }
 
   function initTheme() {
-    const saved = state.theme || "light";
-    applyTheme(saved);
+    applyTheme(readSavedTheme());
 
     document.querySelectorAll("[data-theme-toggle]").forEach((el) => {
       el.addEventListener("click", () => {
@@ -186,6 +229,22 @@
       btn.addEventListener("click", () => {
         applyTheme(btn.getAttribute("data-theme-btn"));
       });
+    });
+
+    // Preserve active theme across file:// page navigations via URL param
+    document.addEventListener("click", (e) => {
+      const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link) return;
+      const rawHref = link.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("http")) return;
+      if (rawHref.indexOf("index.html") === -1 && rawHref.indexOf("quiz.html") === -1) return;
+      try {
+        const url = new URL(rawHref, window.location.href);
+        url.searchParams.set("theme", state.theme || "light");
+        link.setAttribute("href", url.toString());
+      } catch {
+        // ignore
+      }
     });
   }
 
@@ -653,47 +712,119 @@
       "Preface: The Text Box That Became a Worker"
     ];
 
-    // Populate and wire direct Topic / Module Dropdown Filter
-    const topicSelect = document.getElementById("topic-select-filter");
-    if (topicSelect && window.PCAOF_DATA) {
-      const sectionCounts = {};
-      getQuestions().forEach((q) => {
-        sectionCounts[q.section] = (sectionCounts[q.section] || 0) + 1;
-      });
+    // Populate and wire Custom Editorial Topic Popover Filter
+    const topicDropdown = document.getElementById("topic-dropdown");
+    const topicBtn = document.getElementById("topic-dropdown-btn");
+    const topicLabel = document.getElementById("topic-dropdown-label");
+    const topicCount = document.getElementById("topic-dropdown-count");
+    const topicMenu = document.getElementById("topic-dropdown-menu");
 
-      let optionsHtml = '<option value="ALL">📚 Filter by Topic: All Topics (Random)</option>';
-      CANONICAL_SECTIONS.forEach((sec, idx) => {
-        const count = sectionCounts[sec] || 0;
-        optionsHtml += `<option value="${esc(sec)}">MOD ${String(idx + 1).padStart(2, "0")}: ${esc(sec)} (${count} Qs)</option>`;
-      });
-      topicSelect.innerHTML = optionsHtml;
+    const sectionCounts = {};
+    getQuestions().forEach((q) => {
+      sectionCounts[q.section] = (sectionCounts[q.section] || 0) + 1;
+    });
 
-      if (state.filterType === "section") {
-        topicSelect.value = state.activeFilterValue;
+    function syncTopicDropdownUI() {
+      if (!topicDropdown || !topicMenu) return;
+      const isSection = state.filterType === "section" && state.activeFilterValue !== "ALL";
+      topicDropdown.classList.toggle("is-filtered", isSection);
+
+      if (isSection) {
+        const modIdx = CANONICAL_SECTIONS.indexOf(state.activeFilterValue);
+        const modTag = modIdx >= 0 ? `MOD ${String(modIdx + 1).padStart(2, "0")}: ` : "";
+        if (topicLabel) topicLabel.textContent = `${modTag}${state.activeFilterValue}`;
+        if (topicCount) topicCount.textContent = `${sectionCounts[state.activeFilterValue] || 0} Qs`;
       } else {
-        topicSelect.value = "ALL";
+        if (topicLabel) topicLabel.textContent = "All Topics (Random)";
+        if (topicCount) topicCount.textContent = `${getActiveQuestionPool().length} Qs`;
       }
 
-      topicSelect.addEventListener("change", () => {
-        const selectedVal = topicSelect.value;
-        if (selectedVal === "ALL") {
-          state.filterType = "all";
-          state.activeFilterValue = "ALL";
-          toast(`Showing all ${getQuestions().length} scenarios in randomized order`);
-        } else {
-          state.filterType = "section";
-          state.activeFilterValue = selectedVal;
-          toast(`Filtered to topic: ${selectedVal}`);
-        }
+      const activeVal = isSection ? state.activeFilterValue : "ALL";
+      topicMenu.querySelectorAll("[data-topic-val]").forEach((opt) => {
+        const isAct = opt.getAttribute("data-topic-val") === activeVal;
+        opt.classList.toggle("active", isAct);
+        opt.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+    }
 
-        const pool = getActiveQuestionPool();
-        if (pool.length > 0) {
-          state.currentId = pool[0].id;
-        }
+    function closeTopicMenu() {
+      if (topicDropdown && topicBtn) {
+        topicDropdown.classList.remove("open");
+        topicBtn.setAttribute("aria-expanded", "false");
+      }
+    }
 
-        saveState();
-        initQuizFiltersUI();
-        renderArena();
+    if (topicDropdown && topicBtn && topicMenu && window.PCAOF_DATA) {
+      let menuHtml = `
+        <button type="button" class="topic-option-item" role="option" data-topic-val="ALL">
+          <span class="topic-option-main">
+            <span class="topic-option-mod">ALL</span>
+            <span class="topic-option-title">All Topics (Random Order)</span>
+          </span>
+          <span class="topic-option-meta">${getQuestions().length} Qs</span>
+        </button>
+        <div class="topic-option-divider"></div>
+      `;
+
+      CANONICAL_SECTIONS.forEach((sec, idx) => {
+        const count = sectionCounts[sec] || 0;
+        const modNum = String(idx + 1).padStart(2, "0");
+        menuHtml += `
+          <button type="button" class="topic-option-item" role="option" data-topic-val="${esc(sec)}">
+            <span class="topic-option-main">
+              <span class="topic-option-mod">MOD ${modNum}</span>
+              <span class="topic-option-title">${esc(sec)}</span>
+            </span>
+            <span class="topic-option-meta">${count} Qs</span>
+          </button>
+        `;
+      });
+
+      topicMenu.innerHTML = menuHtml;
+      syncTopicDropdownUI();
+
+      topicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !topicDropdown.classList.contains("open");
+        topicDropdown.classList.toggle("open", willOpen);
+        topicBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+
+      topicMenu.querySelectorAll("[data-topic-val]").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          const selectedVal = opt.getAttribute("data-topic-val");
+          if (selectedVal === "ALL") {
+            state.filterType = "all";
+            state.activeFilterValue = "ALL";
+            toast(`Showing all ${getQuestions().length} scenarios in randomized order`);
+          } else {
+            state.filterType = "section";
+            state.activeFilterValue = selectedVal;
+            toast(`Filtered to topic: ${selectedVal}`);
+          }
+
+          const pool = getActiveQuestionPool();
+          if (pool.length > 0) {
+            state.currentId = pool[0].id;
+          }
+
+          closeTopicMenu();
+          saveState();
+          initQuizFiltersUI();
+          renderArena();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!topicDropdown.contains(e.target)) {
+          closeTopicMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeTopicMenu();
+        }
       });
     }
 
@@ -719,15 +850,12 @@
           state.filterType = btn.getAttribute("data-filter-type");
           state.activeFilterValue = btn.getAttribute("data-filter-val");
 
-          if (topicSelect) {
-            topicSelect.value = state.filterType === "section" ? state.activeFilterValue : "ALL";
-          }
-
           const pool = getActiveQuestionPool();
           if (pool.length > 0 && !pool.some((q) => q.id === state.currentId)) {
             state.currentId = pool[0].id;
           }
 
+          closeTopicMenu();
           saveState();
           initQuizFiltersUI();
           renderArena();
@@ -743,9 +871,7 @@
           btn.classList.toggle("active", state.filterType === t && state.activeFilterValue === v);
         });
       }
-      if (topicSelect) {
-        topicSelect.value = state.filterType === "section" ? state.activeFilterValue : "ALL";
-      }
+      syncTopicDropdownUI();
     }
 
     // Status filter buttons (All | Flagged | Wrong)
@@ -865,53 +991,6 @@
         if (bookmarkBtn) bookmarkBtn.click();
       }
     });
-
-    // Timer Controls
-    const timerDisplay = document.getElementById("timer-display");
-    const timerToggle = document.getElementById("timer-toggle");
-    const timerReset = document.getElementById("timer-reset");
-
-    const syncTimer = () => {
-      if (timerDisplay) timerDisplay.textContent = formatTimer(state.timerSeconds);
-      if (timerToggle) timerToggle.textContent = state.timerRunning ? "Pause" : "Start";
-    };
-
-    if (timerToggle) {
-      timerToggle.addEventListener("click", () => {
-        state.timerRunning = !state.timerRunning;
-        if (state.timerRunning) {
-          timerInterval = setInterval(() => {
-            if (state.timerSeconds > 0) {
-              state.timerSeconds--;
-              syncTimer();
-              if (state.timerSeconds % 5 === 0) saveState();
-            } else {
-              clearInterval(timerInterval);
-              state.timerRunning = false;
-              syncTimer();
-              toast("⏱ Time expired for exam!");
-            }
-          }, 1000);
-        } else {
-          clearInterval(timerInterval);
-        }
-        syncTimer();
-        saveState();
-      });
-    }
-
-    if (timerReset) {
-      timerReset.addEventListener("click", () => {
-        clearInterval(timerInterval);
-        state.timerRunning = false;
-        state.timerSeconds = 250 * 60;
-        syncTimer();
-        saveState();
-        toast("Timer reset to 250:00");
-      });
-    }
-
-    syncTimer();
 
     // Reset Progress Modal
     const resetModal = document.getElementById("reset-modal");

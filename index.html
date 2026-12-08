@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PCAO-F V2 &amp; CCAO-F Certification Studio | 263-Scenario Enterprise Portal</title>
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        var wn = (window.name || "").indexOf("PCAOF_THEME:") === 0 ? window.name.split(":")[1] : "";
+        var ls = localStorage.getItem("PCAOF_THEME") || (JSON.parse(localStorage.getItem("PCAOF_STUDIO_STATE_V4") || "{}").theme);
+        var t = (q === "dark" || q === "light") ? q : ((location.protocol === "file:" && wn) ? wn : (ls || wn || "light"));
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <script defer src="questions.js"></script>
   <script defer src="app.js"></script>
 </head>
