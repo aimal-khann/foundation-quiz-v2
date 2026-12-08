@@ -26,4 +26,5 @@ scratch/
 .system_generated/
 export/
 main.py
+book_memory_audit_report.html
 

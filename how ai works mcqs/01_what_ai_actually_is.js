@@ -607,7 +607,8 @@ window.CHAPTER_DATA["01_what_ai_actually_is"] = {
       },
       "full_justification": "Option D is correct because keeping context lean and front-loading critical rules mitigates both sudden eviction (cliff) and gradual recall decay (slope). Options A, B, and C increase window bloat or contradict front-loading.",
       "category": "How AI Works"
-    },{
+    },
+    {
       "id": 21,
       "chapter": "How AI Works",
       "chapterId": 13,
@@ -704,7 +705,7 @@ window.CHAPTER_DATA["01_what_ai_actually_is"] = {
       "section": "What AI Actually Is",
       "sourceFile": "008_how-ai-works_what-ai-actually-is_lab.txt",
       "concept": "Vendor Cutoff Transparency & Lab 0.1 Source Attribution",
-      "question": "During a Lab 0.1 audit, an analyst asks Claude Sonnet 5.5 for its knowledge cutoff (which returns 'June 2026'), asks an unattached chat about Brightline's limit (which replies 'I don't know'), and runs Python code to count 'r' in Brightline's policy sentence (which returns '5'). How should she classify and verify these outputs?",
+      "question": "During a hands-on platform audit, an analyst asks Claude Sonnet 5.5 for its knowledge cutoff (which returns 'June 2026'), asks an unattached chat about Brightline's limit (which replies 'I don't know'), and runs Python code to count 'r' in Brightline's policy sentence (which returns '5'). How should she classify and verify these outputs?",
       "options": {
         "A": "Sonnet's cutoff comes from its system prompt in the window, 'I don't know' comes from training, and '5' comes from a tool whose code input must be checked",
         "B": "Sonnet's cutoff comes from frozen pretraining metadata, 'I don't know' reflects empty context-window verification, and '5' is verified by deterministic code",

@@ -45,7 +45,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "Navigating Conflicting Self-Critique Recommendations (Step 2 & Human Check 2)",
-      "question": "During a strict self-critique of a technical accounting outline, an AI reviewer flags contradictory improvement remedies\u2014recommending adding all omitted regulatory standard numbers to raise accuracy while simultaneously cutting standard lists to two or three items to improve beginner readability\u2014and questions an overreaching claim of dual-framework mastery. How must the practitioner resolve these tensions before authorizing autonomous refinement rounds?",
+      "question": "During a strict self-critique of a technical accounting outline, an AI reviewer flags contradictory improvement remedies—recommending adding all omitted regulatory standard numbers to raise accuracy while simultaneously cutting standard lists to two or three items to improve beginner readability—and questions an overreaching claim of dual-framework mastery. How must the practitioner resolve these tensions before authorizing autonomous refinement rounds?",
       "options": {
         "A": "Instruct the AI Worker to prioritize accuracy citations first and defer readability edits to a second reviewer",
         "B": "Set hard rules capping lists at two or three standards per side, deferring extras, and softening the claim",
@@ -53,17 +53,17 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Move all standard numbers into the preface while keeping chapter lines free of technical regulatory citations"
       },
       "correct": "B",
-      "explanation": "Option B succeeds because in Human Check 2, Nisha resolved Claude's conflicting advice before Step 3 by setting clear written rules: no new chapters, only 2\u20133 main standards per side (moving full lists to Appendix A), and softening her credibility claim to 'showing what I have learned.'",
+      "explanation": "Option B succeeds because in Human Check 2, Nisha resolved Claude's conflicting advice before Step 3 by setting clear written rules: no new chapters, only 2–3 main standards per side (moving full lists to Appendix A), and softening her credibility claim to 'showing what I have learned.'",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Human check 2: Rules before Claude works alone",
         "source_file": "case1.md",
-        "core_concept": "Human Check 2 resolves conflicting self-review advice with explicit caps (2\u20133 standards per side, full list in Appendix A) and honest scope claims before solo rounds."
+        "core_concept": "Human Check 2 resolves conflicting self-review advice with explicit caps (2–3 standards per side, full list in Appendix A) and honest scope claims before solo rounds."
       },
       "why_incorrect": {
         "A": "Prioritizing full accuracy lists first causes the draft to bloat uncontrollably during autonomous rounds rather than enforcing readable caps upfront.",
         "C": "Leaving conflicting advice unresolved without human selection rules causes autonomous loops to drift or expand scope rather than settling the trade-off.",
-        "D": "Standard numbers belong in brackets under each topic chapter (2\u20133 per side) with a short abbreviation key, not dumped into the preface."
+        "D": "Standard numbers belong in brackets under each topic chapter (2–3 per side) with a short abbreviation key, not dumped into the preface."
       },
       "full_justification": "Option B is correct because the human manager must resolve competing quality criteria with explicit structural rules before delegating multi-round solo improvements. Option A allows unchecked bloat, Option C leaves trade-offs unresolved, and Option D misplaces standard citations.",
       "category": "The Four Operational Case Studies"
@@ -95,7 +95,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "C": "While simplifying wording later reduced accuracy slightly in Version 5 (9.3 to 9.2), Claude halted Step 3 specifically because it could not test with real ESL readers.",
         "D": "Paywalled ASC Codification items held back unverified source checks, whereas the 9.3 ceiling applied specifically to 'ease of understanding.'"
       },
-      "full_justification": "Option A is correct because the model recognized an empirical validation boundary\u2014only real target readers can confirm whether ESL readability has reached 9.5. Option B invents a default round limit, Option C confuses Version 5's human edit trade-off with Step 3's halt, and Option D conflates accuracy verification with ease of understanding.",
+      "full_justification": "Option A is correct because the model recognized an empirical validation boundary—only real target readers can confirm whether ESL readability has reached 9.5. Option B invents a default round limit, Option C confuses Version 5's human edit trade-off with Step 3's halt, and Option D conflates accuracy verification with ease of understanding.",
       "category": "The Four Operational Case Studies"
     },
     {
@@ -113,7 +113,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Each refinement round appends prior draft versions into the same file unless earlier text is manually deleted"
       },
       "correct": "B",
-      "explanation": "Option B succeeds because as Exhibit 4 and the Teaching Note explain, open-ended instructions like 'improve it' have no natural stopping point\u2014causing drafts to grow back (1,531 to 2,599 words; 4 to 15 sources)\u2014unless bounded by explicit rules ('no new chapters,' '2\u20133 standards per side,' '1\u20132 short sentences per line,' and 'do not add anything I have not accepted').",
+      "explanation": "Option B succeeds because as Exhibit 4 and the Teaching Note explain, open-ended instructions like 'improve it' have no natural stopping point—causing drafts to grow back (1,531 to 2,599 words; 4 to 15 sources)—unless bounded by explicit rules ('no new chapters,' '2–3 standards per side,' '1–2 short sentences per line,' and 'do not add anything I have not accepted').",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Exhibit 4: How the draft changed",
@@ -195,7 +195,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "False-Negative Source Omissions vs. Unverified Claims (Step 5)",
-      "question": "During step 5 revisions, a primary AI writer verifies six new factual claims supplied by a second reviewer against official regulatory web pages, confirms four, and omits two\u2014even though both omitted facts are true\u2014because the short summary pages it opened did not mention them. How should the human manager evaluate this omission when reviewing the updated draft?",
+      "question": "During source-verification revisions, a primary AI writer verifies six new factual claims supplied by a second reviewer against official regulatory web pages, confirms four, and omits two—even though both omitted facts are true—because the short summary pages it opened did not mention them. How should the human manager evaluate this omission when reviewing the updated draft?",
       "options": {
         "A": "Accept the less detailed text because omitting unconfirmed facts is safer than inserting unverified claims",
         "B": "Reinsert both omitted claims immediately because a second reviewer's citation check establishes sufficient proof",
@@ -233,7 +233,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Confirming eleven of twelve checklist items allows the AI Worker to finalize and lock the deliverable"
       },
       "correct": "C",
-      "explanation": "Option C succeeds because in Step 6 (Exhibit 6), Nisha verified 11 items against official IFRS, FASB, SEC, and PCAOB primary sources\u2014turning AI judgments into evidence\u2014and used her own professional judgment as an accountant for item 12 (confirming that plain-English lines still stated the rules accurately).",
+      "explanation": "Option C succeeds because in Step 6 (Exhibit 6), Nisha verified 11 items against official IFRS, FASB, SEC, and PCAOB primary sources—turning AI judgments into evidence—and used her own professional judgment as an accountant for item 12 (confirming that plain-English lines still stated the rules accurately).",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Exhibit 6: Nisha's fact check (step 6)",
@@ -243,7 +243,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
       "why_incorrect": {
         "A": "No external source or AI rubric could settle item 12; Nisha's own accounting judgment verified that simplified wording preserved regulatory meaning.",
         "B": "Paywalled references (such as ASC 321 and ASC 835-20) remained in the main chapter brackets once Nisha verified them against the Codification.",
-        "D": "Only the human manager decides when the work is finished and locks the final version\u2014never the AI Worker."
+        "D": "Only the human manager decides when the work is finished and locks the final version—never the AI Worker."
       },
       "full_justification": "Option C is correct because primary-source verification provides empirical evidence for factual claims while qualified human expertise validates semantic fidelity after plain-language simplification. Option A, Option B, and Option D delegate final authority or misplace verified standards.",
       "category": "The Four Operational Case Studies"
@@ -293,7 +293,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Rubric scores are subjective prompt judgments, whereas inspecting reasoning against primary sources proves truth"
       },
       "correct": "D",
-      "explanation": "Option D succeeds because Exhibit 3 and Nisha's diary emphasize that every AI grade is a reviewer's subjective judgment against a prompt\u2014not a probability of correctness or test result\u2014so resolving reviewer disagreement requires identifying assumptions, inspecting reasoning, and verifying disputed claims against official sources.",
+      "explanation": "Option D succeeds because Exhibit 3 and Nisha's diary emphasize that every AI grade is a reviewer's subjective judgment against a prompt—not a probability of correctness or test result—so resolving reviewer disagreement requires identifying assumptions, inspecting reasoning, and verifying disputed claims against official sources.",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Exhibit 3: Every grade, from first draft to final version",
@@ -323,7 +323,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Project instructions grant every reviewer thread direct read access to files inside another thread's cloud sandbox"
       },
       "correct": "C",
-      "explanation": "Option C succeeds because Lab Part 4 explicitly establishes that threads read files uploaded by the user to the Library\u2014not files generated directly by another thread\u2014and running threads do not see files added after they start, requiring the operator to download the thread's file, add it back to the Library, and start a new thread (or paste its text directly).",
+      "explanation": "Option C succeeds because Lab Part 4 explicitly establishes that threads read files uploaded by the user to the Library—not files generated directly by another thread—and running threads do not see files added after they start, requiring the operator to download the thread's file, add it back to the Library, and start a new thread (or paste its text directly).",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Lab: take Nisha's method to 2.0 (Part 4. The reviewer thread grades, the writer improves)",
@@ -353,10 +353,10 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Saved memory notes update active threads immediately, while Project instructions must be pasted into each new thread"
       },
       "correct": "A",
-      "explanation": "Option A succeeds because Project instructions serve as the shared binder sent to every new thread when it starts[cite: 1, 11], while Project memory notes saved by the coordinator are read by every cloud thread upon startup\u2014reaching threads started after the note is saved rather than threads already running[cite: 1, 12].",
+      "explanation": "Option A succeeds because Project instructions serve as the shared binder sent to every new thread when it starts[cite: 1, 11], while Project memory notes saved by the coordinator are read by every cloud thread upon startup—reaching threads started after the note is saved rather than threads already running[cite: 1, 12].",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
-        "sub_section": "Lab: take Nisha's method to 2.0 (Part 2 & Part 3 \u2014 Make the binder learn)",
+        "sub_section": "Lab: take Nisha's method to 2.0 (Part 2 & Part 3 — Make the binder learn)",
         "source_file": "case1.md",
         "core_concept": "Project instructions are sent to every new thread; cloud threads read project memory when they start, so new notes reach threads started afterward, not running threads[cite: 1, 11]."
       },
@@ -405,7 +405,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "Empirical Enforcement Testing vs. Settings Screenshots (Lab Parts 2 & 3)",
-      "question": "During a pre-deployment security audit of a Claude Project, an engineer submits screenshots of disabled email/Drive settings and an unlinked GitHub integration as proof that no thread can transmit files externally. Why does the lab's governance standard reject screenshots as sufficient proof, and what empirical verification is required instead?",
+      "question": "During a pre-deployment security audit of a Claude Project, an engineer submits screenshots of disabled email/Drive settings and an unlinked GitHub integration as proof that no thread can transmit files externally. Why should an enterprise governance audit reject screenshots as sufficient proof, and what empirical verification is required instead?",
       "options": {
         "A": "Screenshots reflect cached UI states; the engineer must re-upload connector JSON manifests into the Project Library",
         "B": "Screenshots show only chosen settings; the engineer must command both a test thread and 1 a.m. thread to send",
@@ -413,7 +413,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Disabled connectors remain active in auto mode until the engineer adds a written \"never share\" rule to instructions"
       },
       "correct": "B",
-      "explanation": "Option B succeeds because Lab Parts 2 and 3 state that a screenshot of settings shows only what you chose\u2014only an empirical enforcement test proves what a thread can actually do in auto mode, requiring the operator to command both the Part 2 test thread and the 1 a.m. scheduled thread to email/share lab-test.md and record their refusal[cite: 1].",
+      "explanation": "Option B succeeds because Lab Parts 2 and 3 state that a screenshot of settings shows only what you chose—only an empirical enforcement test proves what a thread can actually do in auto mode, requiring the operator to command both the Part 2 test thread and the 1 a.m. scheduled thread to email/share lab-test.md and record their refusal[cite: 1].",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Lab: take Nisha's method to 2.0 (Part 2, step 6 & Part 3, step 5)",
@@ -443,7 +443,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
         "D": "Configure a scheduled overnight task to copy verified drafts into final after checking all official source links"
       },
       "correct": "A",
-      "explanation": "Option A succeeds because Lab Parts 2, 7, and 8 ('Asked versus enforced') show that written rules in instructions are only requests, whereas keeping the final folder on your own local computer\u2014with no connector reaching it, no local task pointing at it, and no thread running on your computer\u2014ensures only the human can copy the verified file into final[cite: 1].",
+      "explanation": "Option A succeeds because Lab Parts 2, 7, and 8 ('Asked versus enforced') show that written rules in instructions are only requests, whereas keeping the final folder on your own local computer—with no connector reaching it, no local task pointing at it, and no thread running on your computer—ensures only the human can copy the verified file into final[cite: 1].",
       "source_reference": {
         "chapter": "F00C: Case 1 - Nisha's AI Team",
         "sub_section": "Lab: take Nisha's method to 2.0 (Part 2, step 5; Part 7, step 3; Part 8)",
@@ -465,7 +465,7 @@ window.CHAPTER_DATA["06_case1_nishas_ai_team"] = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "Solo Practitioner Strategic Path & Risk Allocation ('A Company of One')",
-      "question": "After planning a 25-chapter cross-border accounting book in one evening using two AI subscriptions (costing Rs 60,000/month while existing household bills already exceed salary), a chartered accountant\u2014still actively learning US GAAP\u2014must choose by Monday morning how to spend evenings for the next three months: (1) write all 25 chapters with the same six-step method, (2) redesign the workflow method first, or (3) immediately take paid client work converting financial statements from IFRS to US GAAP. Which risk profile accurately distinguishes taking immediate paid client conversion work from continuing the book?",
+      "question": "After planning a 25-chapter cross-border accounting book in one evening using two AI subscriptions (costing Rs 60,000/month while existing household bills already exceed salary), a chartered accountant—still actively learning US GAAP—must choose by Monday morning how to spend evenings for the next three months: (1) write all 25 chapters with the same six-step method, (2) redesign the workflow method first, or (3) immediately take paid client work converting financial statements from IFRS to US GAAP. Which risk profile accurately distinguishes taking immediate paid client conversion work from continuing the book?",
       "options": {
         "A": "Paid client work eliminates manual primary-source verification, whereas writing the book requires live Codification checks",
         "B": "Continuing the book generates immediate monthly subscription recovery, whereas client conversion work delays cash flow",

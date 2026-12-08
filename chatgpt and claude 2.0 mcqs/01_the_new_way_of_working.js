@@ -15,7 +15,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
       "section": "The New Way of Working",
       "sourceFile": "the new way of working.md",
       "concept": "AI Worker Platforms vs. Agentic AI Platforms",
-      "question": "A healthcare compliance director evaluates desktop AI applications for a quality-assurance team, observing that while foundation model benchmark scores improved modestly over the past year, team throughput surged once the desktop environment began executing multi-step spreadsheet builds, browser lookups, and programmatic calculations autonomously. Why does the curriculum classify these systems as \"AI Worker platforms\" rather than solely \"agentic AI platforms\"?",
+      "question": "A healthcare compliance director evaluates desktop AI applications for a quality-assurance team, observing that while foundation model benchmark scores improved modestly over the past year, team throughput surged once the desktop environment began executing multi-step spreadsheet builds, browser lookups, and programmatic calculations autonomously. Why are these systems classified as \"AI Worker platforms\" rather than solely \"agentic AI platforms\"?",
       "options": {
         "A": "Because the label centers on frontier reasoning weights rather than autonomous tool execution loops",
         "B": "Because the label restricts multi-step job orchestration strictly to cloud-hosted browser sessions",
@@ -23,7 +23,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
         "D": "Because the label prioritizes programmatic code generation over conversational natural-language reasoning"
       },
       "correct": "C",
-      "explanation": "Option C succeeds because while 'agentic AI platforms' accurately describes autonomous step-by-step action, it puts too much focus on the AI itself; 'AI Worker platforms' captures the full workplace\u2014a computer to work on, your files and apps, permission limits, and ways for you to follow and check its work.",
+      "explanation": "Option C succeeds because while 'agentic AI platforms' accurately describes autonomous step-by-step action, it puts too much focus on the AI itself; 'AI Worker platforms' captures the full workplace—a computer to work on, your files and apps, permission limits, and ways for you to follow and check its work.",
       "source_reference": {
         "chapter": "F00: The New Way of Working",
         "sub_section": "What has changed",
@@ -122,7 +122,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
       },
       "why_incorrect": {
         "A": "The AI Worker is strictly blocked from sending payments; disbursements are executed by a separate payment officer.",
-        "C": "Humans\u2014not a second AI model\u2014decide 'ask' exceptions and authorize disbursements.",
+        "C": "Humans—not a second AI model—decide 'ask' exceptions and authorize disbursements.",
         "D": "The AI Worker never disburses funds at any threshold, and the reviewing manager verifies the checking program total before handoff."
       },
       "full_justification": "Option B is correct because human review of exceptions/totals is separated from payment execution, and the payment system technically blocks the AI Worker. Option A, Option C, and Option D allow automated or AI-executed payments.",
@@ -143,7 +143,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
         "D": "Enabling Incognito chat in Claude Desktop and selecting Temporary chat in ChatGPT Desktop"
       },
       "correct": "C",
-      "explanation": "Option C succeeds because for jobs you want to watch step by step\u2014even without knowing programming\u2014Claude Desktop provides the Code tab and ChatGPT Desktop provides Codex.",
+      "explanation": "Option C succeeds because for jobs you want to watch step by step—even without knowing programming—Claude Desktop provides the Code tab and ChatGPT Desktop provides Codex.",
       "source_reference": {
         "chapter": "F00: The New Way of Working",
         "sub_section": "The two apps side by side",
@@ -203,7 +203,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
         "D": "Limiting rounds preserves cross-session memory, while ChatGPT transfers verification sign-off away from human reviewers"
       },
       "correct": "A",
-      "explanation": "Option A succeeds because self-assessed grades (such as 9.5/10) are a guide rather than proof of factual accuracy\u2014capping rounds (e.g., at three) keeps improvements honest\u2014while ChatGPT (trained differently by another company) spots problems Claude missed before a person checks every fact against official sources.",
+      "explanation": "Option A succeeds because self-assessed grades (such as 9.5/10) are a guide rather than proof of factual accuracy—capping rounds (e.g., at three) keeps improvements honest—while ChatGPT (trained differently by another company) spots problems Claude missed before a person checks every fact against official sources.",
       "source_reference": {
         "chapter": "F00: The New Way of Working",
         "sub_section": "How the Panaversity team works",
@@ -225,7 +225,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
       "section": "The New Way of Working",
       "sourceFile": "the new way of working.md",
       "concept": "Zip File Packaging Across Ephemeral Cloud Workspaces",
-      "question": "A curriculum production team regularly hands multi-folder chapter packages\u2014containing Markdown files, nested image directories, and CSV datasets\u2014to cloud sessions in Claude and ChatGPT, and needs all outputs returned in their exact original folder hierarchy before the temporary cloud computer is deleted. Which file-transfer practice preserves directory structure across cloud session boundaries?",
+      "question": "A curriculum production team regularly hands multi-folder chapter packages—containing Markdown files, nested image directories, and CSV datasets—to cloud sessions in Claude and ChatGPT, and needs all outputs returned in their exact original folder hierarchy before the temporary cloud computer is deleted. Which file-transfer practice preserves directory structure across cloud session boundaries?",
       "options": {
         "A": "Uploading individual assets separately into a Project workspace and relying on cloud container persistence across sessions",
         "B": "Attaching nested local folders via Incognito mode while keeping the desktop client closed during remote execution",
@@ -272,7 +272,7 @@ window.CHAPTER_DATA["01_the_new_way_of_working"] = {
       },
       "why_incorrect": {
         "A": "Violates Rule 1 by embedding full rules inside each brief, and violates Rule 2 by treating passed checks as permission to act.",
-        "B": "Standing rules belong in a complete named document rather than inferred memory, and humans\u2014not models\u2014authorize fund release.",
+        "B": "Standing rules belong in a complete named document rather than inferred memory, and humans—not models—authorize fund release.",
         "D": "Full policy rules belong in a named external document (Rule 1), and words in a brief cannot block actions without enforced permissions (Rule 3)."
       },
       "full_justification": "Option C is correct because externalizing standing policy documents keeps briefs concise and treating checks strictly as evidence preserves human authorization gates. Option A, Option B, and Option D violate Rules 1, 2, or 3.",

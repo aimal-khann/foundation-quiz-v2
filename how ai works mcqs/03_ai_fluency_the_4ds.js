@@ -135,7 +135,7 @@ window.CHAPTER_DATA["03_ai_fluency_the_4ds"] = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Description & Written Behavior Under Uncertainty",
-      "question": "In Lab 0.3, an analyst tests an unpersonalized Temporary Chat on three invoices where Buckeye Office Supply shows 'received August 6' but no due date. When she omits her pre-written Description rule, the chat estimates a due date 30 days later (September 5). Why must Description specify exact fallback behavior before an unattended run?",
+      "question": "When configuring an automated invoice check, an analyst tests an unpersonalized Temporary Chat on three invoices where Buckeye Office Supply shows 'received August 6' but no due date. When she omits her pre-written Description rule, the chat estimates a due date 30 days later (September 5). Why must Description specify exact fallback behavior before an unattended run?",
       "options": {
         "A": "Written behavior instructions tell the run exact fallback text like 'no due date' so reviewers can spot gaps instead of silent guesses",
         "B": "Pre-written fallback strings enable deterministic database validation in the app, halting execution whenever a spreadsheet cell is blank",
@@ -345,7 +345,7 @@ window.CHAPTER_DATA["03_ai_fluency_the_4ds"] = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "020_how-ai-works_ai-fluency_putting-them-together.txt",
       "concept": "The 4D Loop Over Time & Pre-Run Plan Iteration (Figure 0.3.3)",
-      "question": "Dave writes a markdown 4D plan on August 24 for Brightline's monthly reconciliation. On September 1, the AI runs unattended and produces a table and run record. On September 2, Dave spots an edge-case calculation error while checking two differences against source invoices. According to the 4D loop in Figure 0.3.3, how should Dave resolve this before October's run?",
+      "question": "Dave writes a markdown 4D plan on August 24 for Brightline's monthly reconciliation. On September 1, the AI runs unattended and produces a table and run record. On September 2, Dave spots an edge-case calculation error while checking two differences against source invoices. Under an unattended 4D feedback loop, how should Dave resolve this before October's run?",
       "options": {
         "A": "Correct the table directly in the September 1 output file and rely on the app's cross-chat memory to apply that fix in October",
         "B": "Open the September 1 run thread and reply with a correction so the model updates its reconciliation behavior for future monthly runs",
@@ -405,7 +405,7 @@ window.CHAPTER_DATA["03_ai_fluency_the_4ds"] = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "020_how-ai-works_ai-fluency_putting-them-together.txt",
       "concept": "Pre-Run Delegation Setup Check (Account, Least-Privilege, Destination, Gates)",
-      "question": "Before enabling an AI Worker to run Brightline's weekly accounts-payable summary unattended, the lead confirms the worker has access to the AP register, sets the output folder, and drafts the markdown brief. Which additional Delegation setup check does Lesson 0.3.3 require before the AI works alone?",
+      "question": "Before enabling an AI Worker to run Brightline's weekly accounts-payable summary unattended, the lead confirms the worker has access to the AP register, sets the output folder, and drafts the markdown brief. Which additional Delegation setup check is required before the AI works alone?",
       "options": {
         "A": "Confirming the right account, limiting access strictly to what the job needs, and specifying which actions must ask a human first",
         "B": "Running three practice chats with memory enabled so the worker learns the controller's formatting preferences before its first run",
@@ -435,7 +435,7 @@ window.CHAPTER_DATA["03_ai_fluency_the_4ds"] = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Lab 0.3 Triage: Naming Which D Comes Next",
-      "question": "In Lab 0.3 Step 3, an analyst evaluates two situations: (X) a checked late-payment table is ready to go to a vendor, but nobody decided who signs it or whether the vendor is told AI drafted it; (Y) an AI's table reports County Freight owes $2,980.00, and the analyst is about to copy that figure into Dave's report. Which D is needed next in X and Y?",
+      "question": "During a workflow triage, an analyst evaluates two situations: (X) a checked late-payment table is ready to go to a vendor, but nobody decided who signs it or whether the vendor is told AI drafted it; (Y) an AI's table reports County Freight owes $2,980.00, and the analyst is about to copy that figure into Dave's report. Which D is needed next in X and Y?",
       "options": {
         "A": "Situation X needs Delegation to assign vendor delivery, while Situation Y needs Description to format the $2,980.00 column",
         "B": "Situation X needs Discernment to re-check late payments, while Situation Y needs Diligence to disclose the $2,980.00 balance",
@@ -465,7 +465,7 @@ window.CHAPTER_DATA["03_ai_fluency_the_4ds"] = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Lab 0.3 Unpersonalized Testing & Residual Variance",
-      "question": "In Lab 0.3 Step 4, why does the lab instruct you to test your 'no due date' Description line in an incognito or Temporary (Unpersonalized) chat—and why does the troubleshooting guide warn that even with a clear written rule, a human Discernment check is still required?",
+      "question": "Why should an analyst test a 'no due date' Description rule in an incognito or Temporary (Unpersonalized) chat—and why is a human Discernment check still required even when the written rule is clear?",
       "options": {
         "A": "Temporary chats disable sampling variance completely, while human checks remain needed only to verify spreadsheet column formatting",
         "B": "Incognito chats prevent saved memory from masking missing rules, and written lines make exact wording much more likely rather than certain",

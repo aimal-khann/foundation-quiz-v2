@@ -465,7 +465,7 @@ window.PCAOF_DATA = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Lab 0.3 Unpersonalized Testing & Residual Variance",
-      "question": "In Lab 0.3 Step 4, why does the lab instruct you to test your 'no due date' Description line in an incognito or Temporary (Unpersonalized) chat—and why does the troubleshooting guide warn that even with a clear written rule, a human Discernment check is still required?",
+      "question": "Why should an analyst test a 'no due date' Description rule in an incognito or Temporary (Unpersonalized) chat—and why is a human Discernment check still required even when the written rule is clear?",
       "options": {
         "A": "Temporary chats disable sampling variance completely, while human checks remain needed only to verify spreadsheet column formatting",
         "B": "Incognito chats prevent saved memory from masking missing rules, and written lines make exact wording much more likely rather than certain",
@@ -640,7 +640,7 @@ window.PCAOF_DATA = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "020_how-ai-works_ai-fluency_putting-them-together.txt",
       "concept": "The 4D Loop Over Time & Pre-Run Plan Iteration (Figure 0.3.3)",
-      "question": "Dave writes a markdown 4D plan on August 24 for Brightline's monthly reconciliation. On September 1, the AI runs unattended and produces a table and run record. On September 2, Dave spots an edge-case calculation error while checking two differences against source invoices. According to the 4D loop in Figure 0.3.3, how should Dave resolve this before October's run?",
+      "question": "Dave writes a markdown 4D plan on August 24 for Brightline's monthly reconciliation. On September 1, the AI runs unattended and produces a table and run record. On September 2, Dave spots an edge-case calculation error while checking two differences against source invoices. Under an unattended 4D feedback loop, how should Dave resolve this before October's run?",
       "options": {
         "A": "Correct the table directly in the September 1 output file and rely on the app's cross-chat memory to apply that fix in October",
         "B": "Open the September 1 run thread and reply with a correction so the model updates its reconciliation behavior for future monthly runs",
@@ -1302,7 +1302,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "027_how-ai-works_critical-thinking_reasoning-traps.txt",
       "concept": "Five Reasoning Traps in Dave's Memo (Figure 0.4.5)",
-      "question": "Auditing 'q3-invoices.csv' reveals that $148,500 (84% of September's $176,100.25) is a single one-time equipment buyout with no discount, only 4 of 7 vendors offer any discount (two at 1%), and the memo reported '$3,522.01 a month' from a rough 2% guess while ignoring 9% borrowing costs. Which four traps from Lesson 0.4.4 appear in that memo?",
+      "question": "Auditing 'q3-invoices.csv' reveals that $148,500 (84% of September's $176,100.25) is a single one-time equipment buyout with no discount, only 4 of 7 vendors offer any discount (two at 1%), and the memo reported '$3,522.01 a month' from a rough 2% guess while ignoring 9% borrowing costs. Which four reasoning traps appear in that memo?",
       "options": {
         "A": "Unrepresentative sample, Overgeneralization, False precision, and Counting only one side",
         "B": "Missing denominator, Correlation as cause, Confirmation bias, and Anchoring",
@@ -1369,7 +1369,7 @@ window.PCAOF_DATA = {
       "section": "What AI Actually Is",
       "sourceFile": "008_how-ai-works_what-ai-actually-is_lab.txt",
       "concept": "Vendor Cutoff Transparency & Lab 0.1 Source Attribution",
-      "question": "During a Lab 0.1 audit, an analyst asks Claude Sonnet 5.5 for its knowledge cutoff (which returns 'June 2026'), asks an unattached chat about Brightline's limit (which replies 'I don't know'), and runs Python code to count 'r' in Brightline's policy sentence (which returns '5'). How should she classify and verify these outputs?",
+      "question": "During a hands-on platform audit, an analyst asks Claude Sonnet 5.5 for its knowledge cutoff (which returns 'June 2026'), asks an unattached chat about Brightline's limit (which replies 'I don't know'), and runs Python code to count 'r' in Brightline's policy sentence (which returns '5'). How should she classify and verify these outputs?",
       "options": {
         "A": "Sonnet's cutoff comes from its system prompt in the window, 'I don't know' comes from training, and '5' comes from a tool whose code input must be checked",
         "B": "Sonnet's cutoff comes from frozen pretraining metadata, 'I don't know' reflects empty context-window verification, and '5' is verified by deterministic code",
@@ -1684,7 +1684,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "025_how-ai-works_critical-thinking_the-checkpoint.txt",
       "concept": "The Checkpoint Habit, Shared Term Definitions & Decision Ownership (Figure 0.4.2)",
-      "question": "Before forwarding an AI summary of a four-page school phone policy saying 'Phones are not allowed at school at any time,' Sara stops to run Lesson 0.4.2's checkpoint. Which sequence accurately completes the checkpoint—including a common trap in Question 1 and the step that makes Question 4 effective?",
+      "question": "Before forwarding an AI summary of a four-page school phone policy saying 'Phones are not allowed at school at any time,' Sara stops to run a pre-send verification checkpoint. Which sequence accurately completes the checkpoint—including checking shared term definitions and verifying what could reverse the claim?",
       "options": {
         "A": "Verify spelling and tone, confirm the summary cites the policy title, ask the AI if it missed exceptions, and save the reply",
         "B": "Clarify exact claimed wording and shared term meanings, inspect the basis and assumptions, check the policy for exceptions, and name the decision owner",
@@ -2233,7 +2233,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "029_how-ai-works_critical-thinking_delegate-not-surrender.txt",
       "concept": "Three Stages: Offloading vs. Deferral vs. Cognitive Surrender (Figure 0.4.8)",
-      "question": "In Lab 0.4 Step 9, Dave was about to forward the AI's discount memo without checking it—though if asked, he could still have named the vendor terms, September invoices, and borrowing cost as what needed checking. Meanwhile, a new clerk approves AI tax memos without checking and cannot name a single thing she would verify. Which stages describe Dave and the clerk?",
+      "question": "During a workflow review, Dave was about to forward an AI discount memo without checking it—though if asked, he could still have named the vendor terms, September invoices, and borrowing cost as what needed checking. Meanwhile, a new clerk approves AI tax memos without checking and cannot name a single thing she would verify. Which stages describe Dave and the clerk?",
       "options": {
         "A": "Dave is in Offloading because he still knows what to check, while the clerk is in Deferral because she skipped verification",
         "B": "Dave is in Deferral because he could name checks but skipped them, while the clerk is in Surrender because she cannot say what to check",
@@ -2906,7 +2906,7 @@ window.PCAOF_DATA = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "015_how-ai-works_markdown_lab.txt",
       "concept": "Lab 0.2 Policy Line Verification & Free-Plan Upload Limits",
-      "question": "In Lab 0.2, an analyst attaches 'ap-policy-v3.pdf' to verify Brightline's markdown notes and discovers that 'Anything over $5,000' was paraphrased as 'Payments over $5,000' and that no policy line mentions 'Friday' for the weekly run. On ChatGPT's Free plan, she also hits a file-upload block on her fourth upload. How should she handle both issues?",
+      "question": "An analyst attaches an approved AP policy PDF—where clause 4.1 requires controller approval for 'Invoices over $5,000.00' and clause 4.3 specifies a 'weekly' payment run with no weekday named—to check markdown notes that paraphrased 'Payments over $5,000' and listed 'Friday' as a rule. On ChatGPT's Free plan, she also hits a file-upload block on her fourth upload. How should she handle both issues?",
       "options": {
         "A": "Keep 'Payments over $5,000' as equivalent, leave 'Friday' under Rules based on line 4.3, and open a new ChatGPT chat to reset file uploads",
         "B": "Restore exact policy 4.1 wording ('Invoices over $5,000.00'), move 'Friday' to Open questions, and continue on Claude or wait for reset",
@@ -3185,7 +3185,7 @@ window.PCAOF_DATA = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "False-Negative Source Omissions vs. Unverified Claims (Step 5)",
-      "question": "During step 5 revisions, a primary AI writer verifies six new factual claims supplied by a second reviewer against official regulatory web pages, confirms four, and omits two—even though both omitted facts are true—because the short summary pages it opened did not mention them. How should the human manager evaluate this omission when reviewing the updated draft?",
+      "question": "During source-verification revisions, a primary AI writer verifies six new factual claims supplied by a second reviewer against official regulatory web pages, confirms four, and omits two—even though both omitted facts are true—because the short summary pages it opened did not mention them. How should the human manager evaluate this omission when reviewing the updated draft?",
       "options": {
         "A": "Accept the less detailed text because omitting unconfirmed facts is safer than inserting unverified claims",
         "B": "Reinsert both omitted claims immediately because a second reviewer's citation check establishes sufficient proof",
@@ -3221,7 +3221,7 @@ window.PCAOF_DATA = {
       "section": "Case 1: Nisha's AI Team",
       "sourceFile": "case1.md",
       "concept": "Empirical Enforcement Testing vs. Settings Screenshots (Lab Parts 2 & 3)",
-      "question": "During a pre-deployment security audit of a Claude Project, an engineer submits screenshots of disabled email/Drive settings and an unlinked GitHub integration as proof that no thread can transmit files externally. Why does the lab's governance standard reject screenshots as sufficient proof, and what empirical verification is required instead?",
+      "question": "During a pre-deployment security audit of a Claude Project, an engineer submits screenshots of disabled email/Drive settings and an unlinked GitHub integration as proof that no thread can transmit files externally. Why should an enterprise governance audit reject screenshots as sufficient proof, and what empirical verification is required instead?",
       "options": {
         "A": "Screenshots reflect cached UI states; the engineer must re-upload connector JSON manifests into the Project Library",
         "B": "Screenshots show only chosen settings; the engineer must command both a test thread and 1 a.m. thread to send",
@@ -3401,7 +3401,7 @@ window.PCAOF_DATA = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "012_how-ai-works_markdown_what-comes-back.txt",
       "concept": "Single Source of Truth: Change the Page, Never a Copy (Figure 0.2.3)",
-      "question": "Brightline keeps 'brightline-ap-notes.md' as its master notes file and generates a Word PDF for Dave, a web page for the AP team, and a CSV summary. Two weeks later, Dave updates a payment rule directly inside the Word file. What operational failure does this create under Figure 0.2.3?",
+      "question": "Brightline keeps 'brightline-ap-notes.md' as its master notes file and generates a Word PDF for Dave, a web page for the AP team, and a CSV summary. Two weeks later, Dave updates a payment rule directly inside the Word file. What operational failure does this create in a single-source workflow?",
       "options": {
         "A": "Updating the Word document breaks the export link to the web page, causing the browser version to display stale cached headings",
         "B": "The Word file preserves rich formatting tags that conflict with the original markdown file if both documents are later attached to the same chat",
@@ -3678,7 +3678,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "031_how-ai-works_critical-thinking_lab.txt",
       "concept": "Using AI to Check AI: Red-Teaming, Dual Models & Strict Limits (Lab 0.4 Step 6)",
-      "question": "In Lab 0.4 Step 6, an analyst pastes Dave's unattached discount memo into fresh chats on both Claude and ChatGPT and asks for the strongest argument against it. Both models flag that paying early is not free and one month is not a year, yet neither spots the $148,500 one-time invoice. What does this reveal about using AI to check AI?",
+      "question": "During an independent audit, an analyst pastes Dave's unattached discount memo into fresh chats on both Claude and ChatGPT and asks for the strongest argument against it. Both models flag that paying early is not free and one month is not a year, yet neither spots the $148,500 one-time invoice. What does this reveal about using AI to check AI?",
       "options": {
         "A": "When Claude and ChatGPT agree on two objections, those objections count as verified facts without needing invoice-file checks",
         "B": "Red-teaming across two models guarantees finding every hidden anomaly even when the original CSV export is not attached",
@@ -3708,7 +3708,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "028_how-ai-works_critical-thinking_deciding-and-explaining-why.txt",
       "concept": "One-Page Decision Note Structure, Transparency & Stopping Rule (Figure 0.4.7)",
-      "question": "Ana prepares a one-page decision note for Dave (Brightline's controller) summarizing her check of the discount memo. Which design choice follows Lesson 0.4.5 and Figure 0.4.7 for senior decision owners?",
+      "question": "Ana prepares a one-page decision note for Dave (Brightline's controller) summarizing her check of the discount memo. Which design choice best serves senior decision owners?",
       "options": {
         "A": "Lead with the step-by-step chat prompts used, hide minor data uncertainties to build confidence, and keep polishing until AI stops suggesting edits",
         "B": "Place the recommendation at the bottom after all raw CSV rows, omit AI disclosure unless external auditors request it, and let Dave pick the review date",
@@ -4197,7 +4197,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "031_how-ai-works_critical-thinking_lab.txt",
       "concept": "Annualized Discount Return vs. Line-of-Credit Borrowing Cost (Lab 0.4 Step 5)",
-      "question": "Brightline keeps a $60,000 minimum operating cash balance and borrows any shortfall on a 9% annual line of credit. In Lab 0.4, code analysis shows Q3 invoices include terms of '2/10 net 30' (~37% annualized return), '1/10 net 30' (~18% annualized), and '1/10 net 60' (~7% annualized). Which early-payment decision follows the treasury rule?",
+      "question": "Brightline keeps a $60,000 minimum operating cash balance and borrows any shortfall on a 9% annual line of credit. Code analysis of Q3 invoices shows terms of '2/10 net 30' (~37% annualized return), '1/10 net 30' (~18% annualized), and '1/10 net 60' (~7% annualized). Which early-payment decision follows the treasury rule?",
       "options": {
         "A": "Take all three discount tiers because a 1% or 2% immediate invoice reduction always exceeds paying a 9% annual bank interest rate",
         "B": "Take only '2/10 net 30' and '1/10 net 30', while skipping '1/10 net 60' whenever early payment requires borrowing at 9%",
@@ -4573,7 +4573,7 @@ window.PCAOF_DATA = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Lab 0.3 Triage: Naming Which D Comes Next",
-      "question": "In Lab 0.3 Step 3, an analyst evaluates two situations: (X) a checked late-payment table is ready to go to a vendor, but nobody decided who signs it or whether the vendor is told AI drafted it; (Y) an AI's table reports County Freight owes $2,980.00, and the analyst is about to copy that figure into Dave's report. Which D is needed next in X and Y?",
+      "question": "During a workflow triage, an analyst evaluates two situations: (X) a checked late-payment table is ready to go to a vendor, but nobody decided who signs it or whether the vendor is told AI drafted it; (Y) an AI's table reports County Freight owes $2,980.00, and the analyst is about to copy that figure into Dave's report. Which D is needed next in X and Y?",
       "options": {
         "A": "Situation X needs Delegation to assign vendor delivery, while Situation Y needs Description to format the $2,980.00 column",
         "B": "Situation X needs Discernment to re-check late payments, while Situation Y needs Diligence to disclose the $2,980.00 balance",
@@ -5182,7 +5182,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "026_how-ai-works_critical-thinking_claims-evidence-assumptions.txt",
       "concept": "Classifying Claim Types: Fact vs. Prediction vs. Value vs. Recommendation",
-      "question": "In Dave's early-payment memo, three sentences appear side by side: (1) 'Paying 20 days early costs Brightline nothing,' (2) 'Relationships will improve across all seven vendors,' and (3) 'The savings are large.' Under Lesson 0.4.3's claim classification, why must an analyst separate these before testing evidence?",
+      "question": "In Dave's early-payment memo, three sentences appear side by side: (1) 'Paying 20 days early costs Brightline nothing,' (2) 'Relationships will improve across all seven vendors,' and (3) 'The savings are large.' When classifying claims before checking evidence, why must an analyst separate these three?",
       "options": {
         "A": "Statement 1 is a Value requiring opinion polling, Statement 2 is a Cause, and Statement 3 is a Fact verified by bank balances",
         "B": "Statement 1 is an Assumption that cannot be checked, Statement 2 is a Recommendation, and Statement 3 is a Prediction",
@@ -5212,7 +5212,7 @@ window.PCAOF_DATA = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "020_how-ai-works_ai-fluency_putting-them-together.txt",
       "concept": "Pre-Run Delegation Setup Check (Account, Least-Privilege, Destination, Gates)",
-      "question": "Before enabling an AI Worker to run Brightline's weekly accounts-payable summary unattended, the lead confirms the worker has access to the AP register, sets the output folder, and drafts the markdown brief. Which additional Delegation setup check does Lesson 0.3.3 require before the AI works alone?",
+      "question": "Before enabling an AI Worker to run Brightline's weekly accounts-payable summary unattended, the lead confirms the worker has access to the AP register, sets the output folder, and drafts the markdown brief. Which additional Delegation setup check is required before the AI works alone?",
       "options": {
         "A": "Confirming the right account, limiting access strictly to what the job needs, and specifying which actions must ask a human first",
         "B": "Running three practice chats with memory enabled so the worker learns the controller's formatting preferences before its first run",
@@ -5570,7 +5570,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "028_how-ai-works_critical-thinking_deciding-and-explaining-why.txt",
       "concept": "Matching Evidence Depth to Reversibility & Stakes (Figure 0.4.6)",
-      "question": "An AP manager faces two Friday decisions: (1) taking a $26 early-payment discount on one weekly payment run (easily stopped next week), and (2) signing a three-year vendor lock-in contract committing $400,000 in annual spend. Under Figure 0.4.6, how should evidence depth differ between them?",
+      "question": "An AP manager faces two Friday decisions: (1) taking a $26 early-payment discount on one weekly payment run (easily stopped next week), and (2) signing a three-year vendor lock-in contract committing $400,000 in annual spend. Based on reversibility and financial stakes, how should evidence depth differ between them?",
       "options": {
         "A": "Apply full multi-source verification and executive sign-off to both, because every financial decision carries identical audit standards",
         "B": "Decide quickly on the reversible $26 run discount, while requiring full verification and decision-owner sign-off for the three-year contract",
@@ -5835,7 +5835,7 @@ window.PCAOF_DATA = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "012_how-ai-works_markdown_what-comes-back.txt",
       "concept": "Why Markdown Beats Word/HTML for Downstream AI Context",
-      "question": "During Lab 0.2, an analyst wants to attach Brightline's checked AP rules to a fresh AI chat so the model can answer compliance questions accurately. Why is keeping and attaching 'brightline-ap-notes.md' superior to attaching a styled Word document or HTML web page containing the exact same wording?",
+      "question": "During a compliance workflow, an analyst wants to attach Brightline's checked AP rules to a fresh AI chat so the model can answer compliance questions accurately. Why is keeping and attaching 'brightline-ap-notes.md' superior to attaching a styled Word document or HTML web page containing the exact same wording?",
       "options": {
         "A": "Word and HTML files often trigger OCR fallback parsing during upload, which risks misreading currency digits and policy line numbers",
         "B": "Word and HTML files carry extra layout markup that consumes context-window tokens while adding zero facts, whereas markdown stays compact",
@@ -6307,7 +6307,7 @@ window.PCAOF_DATA = {
       "section": "The New Way of Working",
       "sourceFile": "the new way of working.md",
       "concept": "AI Worker Platforms vs. Agentic AI Platforms",
-      "question": "A healthcare compliance director evaluates desktop AI applications for a quality-assurance team, observing that while foundation model benchmark scores improved modestly over the past year, team throughput surged once the desktop environment began executing multi-step spreadsheet builds, browser lookups, and programmatic calculations autonomously. Why does the curriculum classify these systems as \"AI Worker platforms\" rather than solely \"agentic AI platforms\"?",
+      "question": "A healthcare compliance director evaluates desktop AI applications for a quality-assurance team, observing that while foundation model benchmark scores improved modestly over the past year, team throughput surged once the desktop environment began executing multi-step spreadsheet builds, browser lookups, and programmatic calculations autonomously. Why are these systems classified as \"AI Worker platforms\" rather than solely \"agentic AI platforms\"?",
       "options": {
         "A": "Because the label centers on frontier reasoning weights rather than autonomous tool execution loops",
         "B": "Because the label restricts multi-step job orchestration strictly to cloud-hosted browser sessions",
@@ -7051,7 +7051,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "029_how-ai-works_critical-thinking_delegate-not-surrender.txt",
       "concept": "Evidence-First Reading & Anti-Surrender Team Habits",
-      "question": "To keep judgment sharp across an AP team that uses AI daily, which combination of reading order, estimation habit, and team metric directly follows Lesson 0.4.6?",
+      "question": "To keep judgment sharp across an AP team that uses AI daily, which combination of reading order, estimation habit, and team metric best prevents cognitive surrender?",
       "options": {
         "A": "Read the AI's executive summary before inspecting raw files, calculate exact totals first, and reward teams purely on ticket turnaround speed",
         "B": "Inspect raw files, numbers, and logs before reading summaries; estimate before calculating; and measure what checks caught alongside speed",
@@ -7329,7 +7329,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "030_how-ai-works_critical-thinking_both-ai-vendors.txt",
       "concept": "Vendor Verification Features: Claude vs. ChatGPT (Incognito vs. Temporary Unpersonalized)",
-      "question": "An analyst wants to test a sensitive financial claim in a completely memory-free, unpersonalized chat across both Claude and ChatGPT, and inspect each platform's reasoning and sources. Which comparison accurately reflects Lesson 0.4.7's verified vendor behavior?",
+      "question": "An analyst wants to test a sensitive financial claim in a completely memory-free, unpersonalized chat across both Claude and ChatGPT, and inspect each platform's reasoning and sources. Which comparison accurately reflects current verified vendor behavior?",
       "options": {
         "A": "Claude's incognito chat still reads saved account memory unless paused in Settings, while ChatGPT displays thinking traces on Deep Research",
         "B": "ChatGPT lets you switch a Temporary chat to Unpersonalized mid-thread, while Claude requires a paid plan to turn on Web search",
@@ -7468,7 +7468,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "026_how-ai-works_critical-thinking_claims-evidence-assumptions.txt",
       "concept": "Source Hierarchy, Citation Verification & Outdated Sources (Figure 0.4.4)",
-      "question": "An AI report includes clickable citations to a 2024 trade blog summarizing vendor discount trends and a 2025 summary of Brightline's AP terms. When a high-stakes payment decision depends on current vendor terms, how should an analyst apply Lesson 0.4.3's source rules?",
+      "question": "An AI report includes clickable citations to a 2024 trade blog summarizing vendor discount trends and a 2025 summary of Brightline's AP terms. When a high-stakes payment decision depends on current vendor terms, how should an analyst apply rigorous source-verification rules?",
       "options": {
         "A": "Open every citation to confirm it exists and says what is claimed, then verify against current original records such as signed vendor terms",
         "B": "Treat clickable web citations as Verified Supported evidence automatically, since live search links eliminate pretraining cutoff hallucinations",
@@ -7770,7 +7770,7 @@ window.PCAOF_DATA = {
       "section": "AI Fluency: The 4Ds",
       "sourceFile": "021_how-ai-works_ai-fluency_lab.txt",
       "concept": "Description & Written Behavior Under Uncertainty",
-      "question": "In Lab 0.3, an analyst tests an unpersonalized Temporary Chat on three invoices where Buckeye Office Supply shows 'received August 6' but no due date. When she omits her pre-written Description rule, the chat estimates a due date 30 days later (September 5). Why must Description specify exact fallback behavior before an unattended run?",
+      "question": "When configuring an automated invoice check, an analyst tests an unpersonalized Temporary Chat on three invoices where Buckeye Office Supply shows 'received August 6' but no due date. When she omits her pre-written Description rule, the chat estimates a due date 30 days later (September 5). Why must Description specify exact fallback behavior before an unattended run?",
       "options": {
         "A": "Written behavior instructions tell the run exact fallback text like 'no due date' so reviewers can spot gaps instead of silent guesses",
         "B": "Pre-written fallback strings enable deterministic database validation in the app, halting execution whenever a spreadsheet cell is blank",
@@ -7800,7 +7800,7 @@ window.PCAOF_DATA = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "014_how-ai-works_markdown_both-ai-vendors.txt",
       "concept": "Code-Block Extraction vs. Copy Button & Plain-Text .md Saving",
-      "question": "A Windows user clicks the standard Copy button under a chat reply to archive a checked markdown page in Notepad, while a Mac user pastes into TextEdit without changing formats. Why does the chapter advise extracting from a single code block and adjusting Notepad/TextEdit save settings?",
+      "question": "A Windows user clicks the standard Copy button under a chat reply to archive a checked markdown page in Notepad, while a Mac user pastes into TextEdit without changing formats. Why should practitioners extract from a single code block and adjust Notepad/TextEdit save settings?",
       "options": {
         "A": "Standard Copy buttons flatten nested bullet lists into single spaces, while Notepad and TextEdit strip heading hashes unless UTF-8 is enabled",
         "B": "The Copy button omits table alignment pipes for rich-text compatibility, while Windows and Mac editors convert markdown into HTML previews on save",
@@ -9147,7 +9147,7 @@ window.PCAOF_DATA = {
       "section": "Critical Thinking and Judgment in the AI Era",
       "sourceFile": "026_how-ai-works_critical-thinking_claims-evidence-assumptions.txt",
       "concept": "Evidence Status: Supported vs. Not Supported vs. Contradicted vs. Uncertain (Figure 0.4.3)",
-      "question": "An analyst evaluates two claims from Brightline's discount memo: (X) 'Most distributors of Brightline's size take every discount' (no source cited), and (Y) 'Paying 20 days early costs Brightline nothing' (after reading the treasury note's 9% credit-line rule). Under Figure 0.4.3, what evidence status and action apply to X and Y?",
+      "question": "An analyst evaluates two claims from Brightline's discount memo: (X) 'Most distributors of Brightline's size take every discount' (no source cited), and (Y) 'Paying 20 days early costs Brightline nothing' (after reading the treasury note's 9% credit-line rule). When classifying claims by supporting evidence, what status and action apply to X and Y?",
       "options": {
         "A": "Claim X is Uncertain until industry benchmarks are averaged, while Claim Y is Not supported until Q4 cash balances arrive",
         "B": "Claim X is Supported by general industry norms, while Claim Y is Uncertain because borrowing costs depend on future interest rates",

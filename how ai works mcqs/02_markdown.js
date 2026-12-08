@@ -195,7 +195,7 @@ window.CHAPTER_DATA["02_markdown"] = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "012_how-ai-works_markdown_what-comes-back.txt",
       "concept": "Why Markdown Beats Word/HTML for Downstream AI Context",
-      "question": "During Lab 0.2, an analyst wants to attach Brightline's checked AP rules to a fresh AI chat so the model can answer compliance questions accurately. Why is keeping and attaching 'brightline-ap-notes.md' superior to attaching a styled Word document or HTML web page containing the exact same wording?",
+      "question": "During a compliance workflow, an analyst wants to attach Brightline's checked AP rules to a fresh AI chat so the model can answer compliance questions accurately. Why is keeping and attaching 'brightline-ap-notes.md' superior to attaching a styled Word document or HTML web page containing the exact same wording?",
       "options": {
         "A": "Word and HTML files often trigger OCR fallback parsing during upload, which risks misreading currency digits and policy line numbers",
         "B": "Word and HTML files carry extra layout markup that consumes context-window tokens while adding zero facts, whereas markdown stays compact",
@@ -225,7 +225,7 @@ window.CHAPTER_DATA["02_markdown"] = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "012_how-ai-works_markdown_what-comes-back.txt",
       "concept": "Single Source of Truth: Change the Page, Never a Copy (Figure 0.2.3)",
-      "question": "Brightline keeps 'brightline-ap-notes.md' as its master notes file and generates a Word PDF for Dave, a web page for the AP team, and a CSV summary. Two weeks later, Dave updates a payment rule directly inside the Word file. What operational failure does this create under Figure 0.2.3?",
+      "question": "Brightline keeps 'brightline-ap-notes.md' as its master notes file and generates a Word PDF for Dave, a web page for the AP team, and a CSV summary. Two weeks later, Dave updates a payment rule directly inside the Word file. What operational failure does this create in a single-source workflow?",
       "options": {
         "A": "Updating the Word document breaks the export link to the web page, causing the browser version to display stale cached headings",
         "B": "The Word file preserves rich formatting tags that conflict with the original markdown file if both documents are later attached to the same chat",
@@ -285,7 +285,7 @@ window.CHAPTER_DATA["02_markdown"] = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "014_how-ai-works_markdown_both-ai-vendors.txt",
       "concept": "Code-Block Extraction vs. Copy Button & Plain-Text .md Saving",
-      "question": "A Windows user clicks the standard Copy button under a chat reply to archive a checked markdown page in Notepad, while a Mac user pastes into TextEdit without changing formats. Why does the chapter advise extracting from a single code block and adjusting Notepad/TextEdit save settings?",
+      "question": "A Windows user clicks the standard Copy button under a chat reply to archive a checked markdown page in Notepad, while a Mac user pastes into TextEdit without changing formats. Why should practitioners extract from a single code block and adjust Notepad/TextEdit save settings?",
       "options": {
         "A": "Standard Copy buttons flatten nested bullet lists into single spaces, while Notepad and TextEdit strip heading hashes unless UTF-8 is enabled",
         "B": "The Copy button omits table alignment pipes for rich-text compatibility, while Windows and Mac editors convert markdown into HTML previews on save",
@@ -345,7 +345,7 @@ window.CHAPTER_DATA["02_markdown"] = {
       "section": "Markdown: The Language AI Reads and Writes",
       "sourceFile": "015_how-ai-works_markdown_lab.txt",
       "concept": "Lab 0.2 Policy Line Verification & Free-Plan Upload Limits",
-      "question": "In Lab 0.2, an analyst attaches 'ap-policy-v3.pdf' to verify Brightline's markdown notes and discovers that 'Anything over $5,000' was paraphrased as 'Payments over $5,000' and that no policy line mentions 'Friday' for the weekly run. On ChatGPT's Free plan, she also hits a file-upload block on her fourth upload. How should she handle both issues?",
+      "question": "An analyst attaches an approved AP policy PDF—where clause 4.1 requires controller approval for 'Invoices over $5,000.00' and clause 4.3 specifies a 'weekly' payment run with no weekday named—to check markdown notes that paraphrased 'Payments over $5,000' and listed 'Friday' as a rule. On ChatGPT's Free plan, she also hits a file-upload block on her fourth upload. How should she handle both issues?",
       "options": {
         "A": "Keep 'Payments over $5,000' as equivalent, leave 'Friday' under Rules based on line 4.3, and open a new ChatGPT chat to reset file uploads",
         "B": "Restore exact policy 4.1 wording ('Invoices over $5,000.00'), move 'Friday' to Open questions, and continue on Claude or wait for reset",
