@@ -64,8 +64,8 @@
 
   function computeStats() {
     const qs = getQuestions();
-    const total = qs.length || 203;
-    const answeredKeys = Object.keys(state.confirmed);
+    const total = qs.length || 263;
+    const answeredKeys = Object.keys(state.confirmed).filter((qid) => Boolean(getById(qid)));
     const answeredCount = answeredKeys.length;
 
     let correctCount = 0;
@@ -250,10 +250,14 @@
       }).join("");
     }
 
-    // 3. Render 13 Section / Chapter Directory Cards (Sorted by Curriculum Order)
+    // 3. Render 16 Section / Chapter Directory Cards (Sorted by Curriculum Order)
     const sectionHost = document.getElementById("home-section-grid");
     if (sectionHost) {
       const CANONICAL_SECTIONS = [
+        "What AI Actually Is",
+        "Markdown: The Language AI Reads and Writes",
+        "AI Fluency: The 4Ds",
+        "Critical Thinking and Judgment in the AI Era",
         "Claude and ChatGPT 2.0",
         "The New Way of Working",
         "Tour of the Apps",
@@ -265,8 +269,7 @@
         "Case 3: Nisha's Firm",
         "Case 4: Nisha's Month-End",
         "The Five Horizons",
-        "Preface: The Text Box That Became a Worker",
-        "From Skills to Income"
+        "Preface: The Text Box That Became a Worker"
       ];
 
       const sectionMap = {};
@@ -627,7 +630,15 @@
       state.currentId = Number(qParam);
     }
 
+    if (!getById(state.currentId)) {
+      state.currentId = getQuestions()[0] ? getQuestions()[0].id : 1;
+    }
+
     const CANONICAL_SECTIONS = [
+      "What AI Actually Is",
+      "Markdown: The Language AI Reads and Writes",
+      "AI Fluency: The 4Ds",
+      "Critical Thinking and Judgment in the AI Era",
       "Claude and ChatGPT 2.0",
       "The New Way of Working",
       "Tour of the Apps",
@@ -639,8 +650,7 @@
       "Case 3: Nisha's Firm",
       "Case 4: Nisha's Month-End",
       "The Five Horizons",
-      "Preface: The Text Box That Became a Worker",
-      "From Skills to Income"
+      "Preface: The Text Box That Became a Worker"
     ];
 
     // Populate and wire direct Topic / Module Dropdown Filter
@@ -669,7 +679,7 @@
         if (selectedVal === "ALL") {
           state.filterType = "all";
           state.activeFilterValue = "ALL";
-          toast("Showing all 203 scenarios in randomized order");
+          toast(`Showing all ${getQuestions().length} scenarios in randomized order`);
         } else {
           state.filterType = "section";
           state.activeFilterValue = selectedVal;
@@ -818,8 +828,8 @@
         renderArena();
 
         // Check milestone celebrations
-        const confirmedTotal = Object.keys(state.confirmed).length;
-        if ([25, 50, 100, 150, 200, 203].includes(confirmedTotal)) {
+        const confirmedTotal = Object.keys(state.confirmed).filter((qid) => Boolean(getById(qid))).length;
+        if ([25, 50, 100, 150, 200, 263].includes(confirmedTotal)) {
           toast(`🎉 Milestone: ${confirmedTotal} Scenarios Confirmed!`);
           triggerCelebration(70);
         }

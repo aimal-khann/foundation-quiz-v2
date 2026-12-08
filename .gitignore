@@ -24,4 +24,6 @@ yarn-error.log*
 # Scratch and Temp files
 scratch/
 .system_generated/
+export/
+main.py
 
