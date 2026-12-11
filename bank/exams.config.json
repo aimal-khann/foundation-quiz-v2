@@ -1,0 +1,151 @@
+{
+  "EXAMS": [
+    {
+      "id": "exam1",
+      "badge": "Exam 1 • Core Track",
+      "shortTitle": "Exam 1: Core Foundations",
+      "title": "Exam 1: Foundations Core (Claude 2.0 & How AI Works)",
+      "description": "Includes Part 0 (How AI Works), Claude & ChatGPT 2.0, the Four Operational Case Studies, Five Horizons, and Preface.",
+      "durationMinutes": 250,
+      "passingScore": "720 / 1000",
+      "milestones": [25, 50, 100, 150, 200, 263]
+    },
+    {
+      "id": "exam2",
+      "badge": "Exam 2 • Full Track",
+      "shortTitle": "Exam 2: Full AI Worker Track",
+      "title": "Exam 2: Complete Certification Blueprint (Core + Parts I & II)",
+      "description": "All 263 Exam 1 Core scenarios plus Part I (The AI Worker Paradigm) and Part II (Managing AI Workers).",
+      "durationMinutes": 360,
+      "passingScore": "720 / 1000",
+      "milestones": [25, 50, 100, 150, 200, 263, 350, 420, 481]
+    }
+  ],
+  "SOURCE_DIRS": [
+    { "dir": "bank/core/how-ai-works", "tracks": ["exam1", "exam2"] },
+    { "dir": "bank/core/claude-and-chatgpt-2", "tracks": ["exam1", "exam2"] },
+    { "dir": "bank/part1-ai-worker", "tracks": ["exam2"], "categoryOverride": "The AI Worker Paradigm" },
+    { "dir": "bank/part2-managing", "tracks": ["exam2"], "categoryOverride": "Managing AI Workers" }
+  ],
+  "CATEGORIES": [
+    {
+      "id": "Claude 2.0 Features & Tooling",
+      "short": "Claude 2.0 Native",
+      "icon": "⚡",
+      "tracks": ["exam1", "exam2"],
+      "description": "Desktop harness, Firecracker microVMs, 4-layer architecture, 4-part briefs, artifacts, code execution, MCP, and security boundaries.",
+      "topics": [
+        "Claude and ChatGPT 2.0",
+        "The New Way of Working",
+        "Tour of the Apps",
+        "Behind the Screens",
+        "The Architecture",
+        "Build Something"
+      ]
+    },
+    {
+      "id": "The Four Operational Case Studies",
+      "short": "Case Studies",
+      "icon": "🏢",
+      "tracks": ["exam1", "exam2"],
+      "description": "Nisha's operational cases: dual-run cross-audits, self-grading biases, client sanitization, and human-in-the-loop verification gates.",
+      "topics": [
+        "Case 1: Nisha's AI Team",
+        "Case 2: Nisha's First Client",
+        "Case 3: Nisha's Firm",
+        "Case 4: Nisha's Month-End"
+      ]
+    },
+    {
+      "id": "The Five Horizons",
+      "short": "Five Horizons",
+      "icon": "🌐",
+      "tracks": ["exam1", "exam2"],
+      "description": "Horizon 0 to Horizon 5 evolutionary architecture, persistent role ownership, multi-worker swarms, and autonomous coordination mechanisms.",
+      "topics": [
+        "The Five Horizons"
+      ]
+    },
+    {
+      "id": "Preface: The Text Box That Became a Worker",
+      "short": "Preface",
+      "icon": "📖",
+      "tracks": ["exam1", "exam2"],
+      "description": "The text box paradigm shift from conversational prompting to persistent desktop delegation, the Ladder of Interaction, and human accountability.",
+      "topics": [
+        "Preface: The Text Box That Became a Worker"
+      ]
+    },
+    {
+      "id": "How AI Works",
+      "short": "How AI Works",
+      "icon": "🧠",
+      "tracks": ["exam1", "exam2"],
+      "description": "How LLMs work, markdown structure, the 4Ds of AI Fluency, and critical thinking: checkpoints, evidence hierarchies, reasoning traps, premortems, and cognitive surrender.",
+      "topics": [
+        "What AI Actually Is",
+        "Markdown: The Language AI Reads and Writes",
+        "AI Fluency: The 4Ds",
+        "Critical Thinking and Judgment in the AI Era"
+      ]
+    },
+    {
+      "id": "The AI Worker Paradigm",
+      "short": "Part I: Worker Paradigm",
+      "icon": "🤖",
+      "tracks": ["exam2"],
+      "description": "Transition from stateless chatbots to Role-Contract AI Workers, the 10-80-10 operating rhythm, and the 4-layer platform architecture.",
+      "topics": [
+        "From Chatbots to AI Workers",
+        "What Is an AI Worker?",
+        "The 10-80-10 Operating Rhythm",
+        "The Architecture in One Picture"
+      ]
+    },
+    {
+      "id": "Managing AI Workers",
+      "short": "Part II: Managing Workers",
+      "icon": "🛡️",
+      "tracks": ["exam2"],
+      "description": "4-part delegation briefs, Review Contracts, Authority Envelopes, context/memory/KSoR/SSoR, unattended schedules, governance, and failure diagnosis.",
+      "topics": [
+        "The Four-Part Brief",
+        "The Review Contract",
+        "The Authority Envelope",
+        "Context, Memory, Knowledge and State",
+        "Work That Runs Without You",
+        "Governance and Responsible Use",
+        "When the Worker Goes Wrong"
+      ]
+    }
+  ],
+  "SECTIONS_ORDER": [
+    "What AI Actually Is",
+    "Markdown: The Language AI Reads and Writes",
+    "AI Fluency: The 4Ds",
+    "Critical Thinking and Judgment in the AI Era",
+    "Claude and ChatGPT 2.0",
+    "The New Way of Working",
+    "Tour of the Apps",
+    "Behind the Screens",
+    "The Architecture",
+    "Build Something",
+    "Case 1: Nisha's AI Team",
+    "Case 2: Nisha's First Client",
+    "Case 3: Nisha's Firm",
+    "Case 4: Nisha's Month-End",
+    "The Five Horizons",
+    "Preface: The Text Box That Became a Worker",
+    "From Chatbots to AI Workers",
+    "What Is an AI Worker?",
+    "The 10-80-10 Operating Rhythm",
+    "The Architecture in One Picture",
+    "The Four-Part Brief",
+    "The Review Contract",
+    "The Authority Envelope",
+    "Context, Memory, Knowledge and State",
+    "Work That Runs Without You",
+    "Governance and Responsible Use",
+    "When the Worker Goes Wrong"
+  ]
+}

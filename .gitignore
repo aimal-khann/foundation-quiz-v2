@@ -26,5 +26,7 @@ scratch/
 .system_generated/
 export/
 main.py
+main2.py
 book_memory_audit_report.html
+.agents/
 

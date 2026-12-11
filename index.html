@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PCAO-F V2 &amp; CCAO-F Certification Studio | 263-Scenario Enterprise Portal</title>
+  <title>PCAO-F V2 &amp; CCAO-F Certification Studio | Exam 1 &amp; Exam 2</title>
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
       try {
         var q = new URLSearchParams(location.search).get("theme");
-        var wn = (window.name || "").indexOf("PCAOF_THEME:") === 0 ? window.name.split(":")[1] : "";
-        var ls = localStorage.getItem("PCAOF_THEME") || (JSON.parse(localStorage.getItem("PCAOF_STUDIO_STATE_V4") || "{}").theme);
-        var t = (q === "dark" || q === "light") ? q : ((location.protocol === "file:" && wn) ? wn : (ls || wn || "light"));
-        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+        var ls = localStorage.getItem("PCAOF_THEME");
+        var t = (q === "dark" || q === "light") ? q : (ls || "dark");
+        document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
   </script>
@@ -20,77 +19,82 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <!-- Canvas for milestone & correct-answer celebration effects -->
+  <!-- Ambient Kinetic Aurora & Subtle Architectural Grid -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <!-- Top Completion Rail (visible in Workbench) -->
+  <div class="top-progress-rail" id="top-progress-rail" aria-hidden="true">
+    <div class="top-progress-fill" id="top-progress-fill"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
   <canvas id="celebration-canvas"></canvas>
 
-  <!-- Floating Capsule Top Navigation Dock -->
+  <!-- Floating Glass Capsule Navigation -->
   <header class="top-nav">
     <nav class="nav-capsule" aria-label="Main Navigation">
-      <a class="nav-brand" href="index.html">
-        <span class="brand-badge">263Q</span>
+      <a class="nav-brand" href="#overview" id="nav-brand-link">
+        <span class="brand-badge" id="nav-brand-badge">263Q</span>
         <span>PCAO-F &amp; CCAO-F Studio</span>
       </a>
 
       <div class="nav-links">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="quiz.html">263-MCQ Exam Workbench</a>
-        <a class="nav-link" href="#domains">Domains</a>
-        <a class="nav-link" href="#curriculum">Curriculum</a>
+        <button type="button" class="nav-link active" data-nav-view="overview">Overview</button>
+        <button type="button" class="nav-link" data-nav-view="workbench">Workbench</button>
+        <a class="nav-link" href="#domains" data-scroll-overview="domains">Domains</a>
+        <a class="nav-link" href="#curriculum" data-scroll-overview="curriculum">Curriculum</a>
       </div>
 
       <div class="nav-actions">
-        <!-- Light / Dark Theme Switcher with Sun & Moon Icons -->
         <div class="theme-switch" role="group" aria-label="Theme Switcher">
-          <button type="button" class="theme-switch-btn active" data-theme-btn="light" title="Switch to Light Theme">
-            <span class="theme-icon" aria-hidden="true">☀️</span>
-            <span>Light</span>
-          </button>
-          <button type="button" class="theme-switch-btn" data-theme-btn="dark" title="Switch to Dark Theme">
-            <span class="theme-icon" aria-hidden="true">🌙</span>
+          <button type="button" class="theme-switch-btn" data-theme-btn="dark" title="Dark Mode">
+            <span aria-hidden="true">🌙</span>
             <span>Dark</span>
+          </button>
+          <button type="button" class="theme-switch-btn" data-theme-btn="light" title="Light Mode">
+            <span aria-hidden="true">☀️</span>
+            <span>Light</span>
           </button>
         </div>
       </div>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
+  <!-- ======================================================================
+       VIEW 1: OVERVIEW DASHBOARD
+       ====================================================================== -->
+  <main class="container view-section" id="overview-view">
     <section class="hero">
       <div class="hero-pill">
         <span class="hero-pill-dot"></span>
-        <span>OFFICIAL CERTIFICATION BLUEPRINT • ALL 263 HIGH-FRICTION SCENARIOS LIVE</span>
+        <span id="hero-pill-text">EXAM 1 • 263 CORE SCENARIOS LIVE</span>
       </div>
 
       <h1 class="hero-title" id="home-hero-title">
         Enterprise AI Worker <br />
-        <span class="accent-span">Certification Mastery</span> Portal
+        <span class="serif-italic">Certification Mastery</span> Studio
       </h1>
 
       <p class="hero-sub">
-        An uncompromising, zero-guess assessment platform prepared for the <strong>Panaversity Certified Associate Foundations (PCAO-F V2, Part II)</strong> and Anthropic's <strong>Claude Certified Associate Foundations (CCAO-F)</strong>. Master cloud sandboxes, Firecracker microVMs, 4-part delegation briefs, the seven artifact types, and the four operational cases.
+        Prepared for <strong>Panaversity Certified Associate Foundations (PCAO-F V2)</strong> and Anthropic's <strong>Claude Certified Associate Foundations (CCAO-F)</strong>. Choose your exam track below—your metrics, domains, and modules adapt instantaneously.
       </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="quiz.html">
-          <span>🎲 Practice Random MCQs (All 263)</span>
-          <span>→</span>
-        </a>
-        <a class="btn btn-outline" href="#curriculum">
-          <span>📚 Practice by Topic (16 Modules)</span>
-        </a>
-        <a class="btn btn-outline" href="quiz.html?domain=How%20AI%20Works">
-          <span>🧠 How AI Works (72 Qs)</span>
-        </a>
-        <a class="btn btn-outline" href="quiz.html?domain=The%20Four%20Operational%20Case%20Studies">
-          <span>🏢 Practice Operational Cases (64 Qs)</span>
-        </a>
-        <a class="btn btn-outline" href="quiz.html?domain=Claude%202.0%20Features%20%26%20Tooling">
-          <span>⚡ Claude 2.0 Native (107 Qs)</span>
-        </a>
+      <!-- Two-Track Interactive Spotlight Selector -->
+      <div class="exam-track-grid" id="home-exam-track-grid" role="group" aria-label="Choose Exam Track">
+        <!-- Rendered dynamically by app.js -->
       </div>
 
-      <!-- Live Examination Metrics Ribbon -->
+      <!-- Dynamic Action Buttons -->
+      <div class="hero-actions" id="home-hero-actions">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Live Animated Metrics Panel -->
       <div class="metrics-panel">
         <div class="metrics-ring-col">
           <svg class="metrics-ring-svg" viewBox="0 0 58 58" aria-hidden="true">
@@ -105,7 +109,7 @@
 
         <div class="metric-cell">
           <div class="metric-val" id="home-stat-total">263</div>
-          <div class="metric-label">Total Exam Items</div>
+          <div class="metric-label">Exam Items</div>
         </div>
 
         <div class="metric-cell">
@@ -114,22 +118,22 @@
         </div>
 
         <div class="metric-cell">
-          <div class="metric-val" id="home-stat-confirmed" style="color:var(--status-success-text);">0/263</div>
+          <div class="metric-val" id="home-stat-confirmed" style="color:var(--success-text);">0/263</div>
           <div class="metric-label">Confirmed</div>
         </div>
 
         <div class="metric-cell">
-          <div class="metric-val" id="home-stat-accuracy" style="color:var(--status-warn-text);">0%</div>
-          <div class="metric-label">Live Accuracy</div>
+          <div class="metric-val" id="home-stat-accuracy" style="color:var(--warn-text);">0%</div>
+          <div class="metric-label">Accuracy</div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Scenario Check (Teaser) -->
-    <section class="teaser-section">
-      <article class="teaser-card" id="teaser-card">
-        <span class="section-tag">Interactive Diagnostic Scenario</span>
-        <h2 style="font-size:1.35rem; font-weight:700;">Live Concept Check: Ephemeral Sandbox Lifecycle</h2>
+    <!-- Interactive Teaser Check -->
+    <section class="section-block">
+      <article class="teaser-card spotlight-card" id="teaser-card">
+        <span class="section-tag">Interactive Quick Diagnostic</span>
+        <h2 style="font-size:1.3rem; font-weight:700;">Live Concept Check: Ephemeral Sandbox Lifecycle</h2>
         <p class="teaser-question-stem">
           An analyst runs an automated ledger audit in a cloud Claude session. Once the run terminates, she attempts to access the temporary staging directory via terminal to inspect calculation bash logs, but finds the environment missing. What fundamental architectural constraint caused this disappearance?
         </p>
@@ -137,11 +141,11 @@
         <div class="teaser-options">
           <button type="button" class="teaser-opt-btn" data-teaser-opt="A">
             <span class="teaser-opt-key">A</span>
-            <span>Cloud work sessions execute inside isolated, temporary microVM sandboxes that are wiped clean upon session termination.</span>
+            <span>Cloud work sessions execute inside isolated, temporary microVM sandboxes wiped clean upon session termination.</span>
           </button>
           <button type="button" class="teaser-opt-btn" data-teaser-opt="B">
             <span class="teaser-opt-key">B</span>
-            <span>Enterprise security firewalls automatically quarantine directories whenever terminal bash calls are executed.</span>
+            <span>Enterprise security firewalls automatically quarantine directories whenever terminal bash calls execute.</span>
           </button>
           <button type="button" class="teaser-opt-btn" data-teaser-opt="C">
             <span class="teaser-opt-key">C</span>
@@ -149,7 +153,7 @@
           </button>
           <button type="button" class="teaser-opt-btn" data-teaser-opt="D">
             <span class="teaser-opt-key">D</span>
-            <span>Desktop client daemons terminate filesystem bridges whenever ninety seconds of network inactivity occurs.</span>
+            <span>Desktop client daemons terminate filesystem bridges whenever ninety seconds of inactivity occurs.</span>
           </button>
         </div>
 
@@ -157,15 +161,15 @@
       </article>
     </section>
 
-    <!-- Domain Mastery Cards Section -->
-    <section id="domains" style="padding-top:16px;">
+    <!-- Domain Blueprint Grid -->
+    <section class="section-block" id="domains">
       <div class="section-header">
         <div>
           <span class="section-tag">Exam Blueprint Domains</span>
-          <h2 class="section-title">The Five Assessment Domains</h2>
+          <h2 class="section-title" id="home-domains-title">Assessment Domains</h2>
         </div>
         <p class="section-desc">
-          Practice individual exam domains with dedicated sub-banks, verified pass thresholds, and auditable source references.
+          Track-scoped blueprint domains with completion meters and instant drill launching.
         </p>
       </div>
 
@@ -174,15 +178,15 @@
       </div>
     </section>
 
-    <!-- Curriculum Sub-Section Directory (16 Sections) -->
-    <section id="curriculum" style="padding-top:16px;">
+    <!-- Curriculum Module Grid -->
+    <section class="section-block" id="curriculum">
       <div class="section-header">
         <div>
           <span class="section-tag">Curriculum Sub-Section Directory</span>
-          <h2 class="section-title">Targeted Module Practice (16 Sections)</h2>
+          <h2 class="section-title" id="home-curriculum-title">Targeted Module Practice</h2>
         </div>
         <p class="section-desc">
-          Select any of the 16 curriculum modules below to launch targeted drills on specific case studies or architectural features.
+          Pick any module to launch a dedicated drill set with full source citations and distractor dissections.
         </p>
       </div>
 
@@ -190,62 +194,147 @@
         <!-- Rendered dynamically by app.js -->
       </div>
     </section>
+  </main>
 
-    <!-- Methodology & Zero-Guess Standards Bento -->
-    <section style="margin-bottom:64px;">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">Psychometric Engineering</span>
-          <h2 class="section-title">The "Zero-Guess" Assessment Standard</h2>
+  <!-- ======================================================================
+       VIEW 2: KINETIC EXAM WORKBENCH
+       ====================================================================== -->
+  <main class="container view-section" id="workbench-view" hidden>
+    <section class="command-ribbon">
+      <div class="command-ribbon-row">
+        <div class="ribbon-left">
+          <button type="button" class="btn btn-outline btn-sm" id="back-overview-btn">← Overview</button>
+          <div class="track-pill-switch" id="workbench-track-switch" role="group" aria-label="Switch Exam Track">
+            <!-- Rendered dynamically -->
+          </div>
+          <span class="streak-pill" id="streak-pill">🔥 Streak: 0</span>
+        </div>
+
+        <div class="ribbon-right">
+          <span class="mono" style="font-weight:700; font-size:0.86rem;" id="quiz-stat-confirmed">0 / 263 Confirmed</span>
+          <span class="mono" style="font-weight:700; font-size:0.86rem; color:var(--accent-primary);" id="quiz-stat-accuracy">0% Accuracy</span>
+          <button type="button" class="btn btn-outline btn-sm" id="open-reset-btn">Reset Track</button>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
-        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
-          <div style="font-size:1.4rem; margin-bottom:10px;">⚖️</div>
-          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">Strict Length Parity</h3>
-          <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.6;">
-            All options A, B, C, and D are calibrated within ±10% to ±15% character counts. Eliminates heuristic tells where the correct option is noticeably longer or more detailed.
-          </p>
+      <div class="filter-section-wrapper">
+        <div class="filter-chips-bar" id="filter-chips-container">
+          <!-- Rendered dynamically -->
         </div>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
-          <div style="font-size:1.4rem; margin-bottom:10px;">🎯</div>
-          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">Zero Throwaways</h3>
-          <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.6;">
-            No silly or easily eliminable distractors. Every incorrect alternative represents an authentic enterprise technical misapplication, conceptual inversion, or adjacent policy confusion.
-          </p>
-        </div>
+        <div class="filter-controls-row">
+          <div class="topic-dropdown" id="topic-dropdown">
+            <button type="button" class="topic-dropdown-trigger" id="topic-dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="topic-trigger-left">
+                <span aria-hidden="true">📚</span>
+                <span class="topic-trigger-label" id="topic-dropdown-label">All Topics (Random)</span>
+              </span>
+              <span class="topic-trigger-right">
+                <span class="topic-trigger-count" id="topic-dropdown-count">263 Qs</span>
+                <span aria-hidden="true">▾</span>
+              </span>
+            </button>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
-          <div style="font-size:1.4rem; margin-bottom:10px;">🔬</div>
-          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">Surgical Dissections</h3>
-          <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.6;">
-            Every question features a comprehensive breakdown detailing precisely why the correct option succeeds and explicitly dismantling each of the three distractors.
-          </p>
-        </div>
+            <div class="topic-dropdown-menu" id="topic-dropdown-menu" role="listbox" aria-label="Filter by Topic">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
 
-        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
-          <div style="font-size:1.4rem; margin-bottom:10px;">✍️</div>
-          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">The Second Signature</h3>
-          <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.6;">
-            Emphasizes non-negotiable human quality gates before deliverable dispatches, communication custody, and professional liability retention in Forward Deployed Engineering.
-          </p>
+          <div class="status-segmented" role="group" aria-label="Filter by Status">
+            <button type="button" class="status-seg-btn active" data-status-filter="all">All</button>
+            <button type="button" class="status-seg-btn" data-status-filter="flagged">★ Flagged</button>
+            <button type="button" class="status-seg-btn" data-status-filter="wrong">✕ Wrong</button>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Jump Navigator Matrix -->
+    <section class="matrix-container" id="matrix-section">
+      <div class="matrix-header">
+        <div class="matrix-header-title-wrap">
+          <span class="mono" style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-secondary);" id="matrix-header-title">
+            Scenario Matrix
+          </span>
+          <button type="button" class="matrix-toggle-btn" id="matrix-toggle-btn">
+            <span id="matrix-toggle-text">Hide Matrix</span>
+          </button>
+        </div>
+        <div class="matrix-legend">
+          <span class="matrix-legend-item"><span class="legend-swatch" style="background:var(--bg-subtle); border:1px solid var(--border-subtle);"></span>Open</span>
+          <span class="matrix-legend-item"><span class="legend-swatch" style="background:var(--success-bg); border:1px solid var(--success-border);"></span>Pass</span>
+          <span class="matrix-legend-item"><span class="legend-swatch" style="background:var(--error-bg); border:1px solid var(--error-border);"></span>Miss</span>
+          <span class="matrix-legend-item"><span class="legend-swatch" style="background:var(--accent-soft); border:1px solid var(--accent-primary);"></span>Active</span>
+        </div>
+      </div>
+
+      <div class="matrix-grid" id="matrix-grid"></div>
+    </section>
+
+    <!-- Question Card -->
+    <article class="question-workbench-card" id="question-card">
+      <div class="question-meta-bar">
+        <div class="question-breadcrumbs">
+          <span class="breadcrumb-tag" id="breadcrumb-domain">Domain</span>
+          <span>›</span>
+          <span id="breadcrumb-section" style="font-weight:600;">Module</span>
+          <span>›</span>
+          <span class="mono" id="breadcrumb-id" style="color:var(--ink-muted);">Scenario #1</span>
+        </div>
+
+        <button type="button" class="bookmark-toggle-btn" id="bookmark-btn">☆ Bookmark</button>
+      </div>
+
+      <h2 class="question-stem" id="question-stem">Loading scenario question...</h2>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="workbench-actions-bar">
+        <div class="nav-buttons-group">
+          <button type="button" class="btn btn-outline" id="prev-btn">← Previous</button>
+          <button type="button" class="btn btn-outline" id="next-btn">Next →</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="confirm-btn">Confirm Answer ↵</button>
+      </div>
+
+      <section class="feedback-drawer" id="feedback-drawer" style="display:none;" aria-live="polite"></section>
+    </article>
+
+    <!-- Keyboard Shortcuts Bar -->
+    <div class="hotkeys-bar">
+      <span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> Pick</span>
+      <span><kbd>Enter</kbd> Confirm</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Step</span>
+      <span><kbd>B</kbd> Bookmark</span>
+      <span><kbd>M</kbd> Matrix</span>
+    </div>
   </main>
 
-  <!-- Clean Footer -->
-  <footer style="border-top:1px solid var(--border-subtle); padding:40px 0; background:var(--bg-card); margin-top:40px;">
-    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-overlay" id="reset-modal">
+    <div class="modal-card">
+      <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:10px;">Reset Exam Track Progress?</h3>
+      <p id="reset-modal-desc" style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.6;">
+        This will clear recorded answers and bookmarks for the active track.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="cancel-reset-btn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-reset-btn" style="background:var(--error-text);">
+          Yes, Reset Track
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid var(--border-subtle); padding:34px 0; margin-top:44px; background:var(--bg-surface);">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
       <div>
-        <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">PCAO-F V2 &amp; CCAO-F Certification Studio</div>
-        <div style="font-size:0.86rem; color:var(--ink-muted);">Panaversity Certified Associate Foundations • Anthropic Claude Associate Foundations</div>
+        <div style="font-weight:700; font-size:0.98rem;">PCAO-F V2 &amp; CCAO-F Certification Studio</div>
+        <div style="font-size:0.82rem; color:var(--ink-muted);">Panaversity Certified Associate Foundations • Anthropic Claude Associate Foundations</div>
       </div>
-      <div style="display:flex; align-items:center; gap:14px;">
-        <a class="btn btn-outline btn-sm" href="quiz.html">Start Exam →</a>
-      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="footer-start-btn">Open Workbench →</button>
     </div>
   </footer>
 </body>
