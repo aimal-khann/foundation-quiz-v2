@@ -96,5 +96,6 @@ The project is pre-configured with `vercel.json` for one-click deployment:
 * **Option 2:** Using the Vercel CLI:
   ```bash
   vercel --prod
+
   ```
 
